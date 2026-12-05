@@ -14,7 +14,7 @@ rex.bind(prefix .. "n", "client.tab.next")
 rex.bind(prefix .. "p", "client.tab.previous")
 rex.bind(prefix .. "ctrl+n", "client.tab.next") -- tmux-sensible
 rex.bind(prefix .. "ctrl+p", "client.tab.previous") -- tmux-sensible
-rex.bind(prefix .. "l", "client.tab.recent.in_session") -- last-window
+rex.bind(prefix .. "l", "client.tab.previous") -- Rex has no last-window
 rex.bind(prefix .. ",", "client.tab.rename")
 rex.bind(prefix .. "shift+1", "pane.move_to_new_tab") -- ! break-pane
 
@@ -38,7 +38,7 @@ rex.bind(prefix .. "f", "pane.go_to") -- find-window
 rex.bind(prefix .. "shift+4", "session.rename") -- $
 rex.bind(prefix .. "shift+9", "session.previous") -- (
 rex.bind(prefix .. "shift+0", "session.next") -- )
-rex.bind(prefix .. "shift+l", "session.recent") -- L, last session
+rex.bind(prefix .. "shift+l", "session.previous") -- L; Rex has no last-session
 
 -- Panes
 rex.bind(prefix .. "shift+5", "pane.split", { direction = "right" }) -- %
@@ -50,7 +50,7 @@ rex.bind(prefix .. "x", "client.close")
 rex.bind(prefix .. "ctrl+x", "client.close") -- ctrl still held after the prefix
 rex.bind(prefix .. "z", "pane.zoom")
 rex.bind(prefix .. "o", "pane.focus_next")
-rex.bind(prefix .. ";", "pane.focus_recent.in_tab") -- last-pane
+rex.bind(prefix .. ";", "pane.focus_previous") -- Rex has no last-pane
 for _, direction in ipairs({ "left", "right", "up", "down" }) do
   rex.bind(prefix .. direction, "pane.focus", { direction = direction })
   rex.bind(prefix .. "ctrl+" .. direction, "pane.resize", { direction = direction, amount = 2 })
