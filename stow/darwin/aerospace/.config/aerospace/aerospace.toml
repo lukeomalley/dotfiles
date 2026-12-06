@@ -33,9 +33,20 @@ automatically-unhide-macos-hidden-apps = true
 
 # Window rules. The first matching rule wins.
 on-window-detected = [
-    # Battle.net launcher, login and Blizzard helper windows float
+    # Battle.net error pop-ups float on the games workspace
     {
-        if = 'test %{app-bundle-id} = net.battle.app || test %{app-bundle-id} = net.battle.bootstrapper || test %{app-bundle-id} = com.blizzard.bnl.browser || test %{app-bundle-id} = com.blizzard.blizzarderror',
+        if = 'test %{app-bundle-id} = net.battle.app && test %{window-title} ~= Error',
+        run = ['move-node-to-workspace 6', 'layout floating'],
+    },
+    # Battle.net tiles on the games workspace. It is tiled explicitly because
+    # its windows can look like dialogs and would otherwise float.
+    {
+        if = 'test %{app-bundle-id} = net.battle.app',
+        run = ['move-node-to-workspace 6', 'layout tiling'],
+    },
+    # The WoW launcher stub and Blizzard helper windows float
+    {
+        if = 'test %{app-bundle-id} = net.battle.bootstrapper || test %{app-bundle-id} = com.blizzard.bnl.browser || test %{app-bundle-id} = com.blizzard.blizzarderror',
         run = 'layout floating',
     },
     # World of Warcraft (retail and classic) gets its own workspace and tiles there
